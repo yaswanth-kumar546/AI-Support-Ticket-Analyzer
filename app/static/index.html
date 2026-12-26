@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Support-Ticket Analyzer — Upload</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>AI Support-Ticket Analyzer</h1>
+        <p class="subtitle">Feature 1 · CSV Data Pipeline (max 5 MB, upsert by <code>ticket_id</code>)</p>
+      </header>
+
+      <section class="card">
+        <h2>Upload Tickets CSV</h2>
+        <p class="hint">
+          Required columns: <code>ticket_id</code>, <code>created_at</code>, <code>subject</code>,
+          <code>description</code>. Optional: <code>resolved_at</code>, <code>category</code>,
+          <code>priority</code>.
+        </p>
+
+        <form id="upload-form" class="upload-form">
+          <input id="csv-file" type="file" accept=".csv,text/csv" required />
+          <button id="upload-btn" type="submit">Upload CSV</button>
+        </form>
+
+        <div id="error-box" class="banner error hidden" role="alert"></div>
+
+        <div id="summary-box" class="hidden">
+          <h3>Upload summary</h3>
+          <div class="metrics">
+            <div class="metric"><span class="label">Total rows</span><span id="m-total" class="value">0</span></div>
+            <div class="metric good"><span class="label">Added</span><span id="m-inserted" class="value">0</span></div>
+            <div class="metric info"><span class="label">Updated</span><span id="m-updated" class="value">0</span></div>
+            <div class="metric"><span class="label">Unchanged</span><span id="m-unchanged" class="value">0</span></div>
+            <div class="metric warn"><span class="label">Invalid skipped</span><span id="m-invalid" class="value">0</span></div>
+            <div class="metric warn"><span class="label">In-file dupes</span><span id="m-dupes" class="value">0</span></div>
+          </div>
+
+          <div id="row-errors-wrap" class="hidden">
+            <h4>Skipped row details</h4>
+            <ul id="row-errors" class="error-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="table-header">
+          <h2>Stored Tickets (<span id="ticket-total">0</span>)</h2>
+          <button id="refresh-btn" type="button" class="secondary">Refresh</button>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Ticket ID</th>
+                <th>Created</th>
+                <th>Resolved</th>
+                <th>Category</th>
+                <th>Priority</th>
+                <th>Subject</th>
+              </tr>
+            </thead>
+            <tbody id="tickets-body">
+              <tr><td colspan="6" class="empty">No tickets uploaded yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

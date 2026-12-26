@@ -1,0 +1,7 @@
+ticket_id,created_at,resolved_at,category,priority,subject,description
+TKT-1001,2026-11-01T09:15:00Z,2026-11-01T13:45:00Z,Billing,High,Charged twice for monthly plan,I see two identical charges on my card ending in 4242 for the November invoice.
+TKT-1002,2026-11-01T11:30:00Z,2026-11-02T09:00:00Z,Account Access,Medium,Cannot reset password,The password reset email never arrives in my inbox or spam folder.
+TKT-1003,2026-11-02T14:20:00Z,,Technical Issue,High,CSV export fails on large reports,Whenever I export more than 1000 rows the browser spins and returns a 504 timeout.
+TKT-1004,2026-11-03T08:05:00Z,2026-11-03T10:15:00Z,Billing,Low,Need VAT number on invoice,Please update our billing details and regenerate the October PDF invoice with our VAT ID.
+TKT-1005,2026-11-03T16:40:00Z,2026-11-04T11:10:00Z,Feature Request,Low,Dark mode for dashboard,Would love a dark theme option for our overnight support team.
+TKT-1006,2026-11-04T10:00:00Z,2026-11-04T10:45:00Z,Account Access,High,Locked out after 2FA phone change,I replaced my phone and lost access to my authenticator app codes.
