@@ -3,74 +3,71 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AI Support-Ticket Analyzer — Upload</title>
+    <title>Support Ticket Analyzer</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f3d4a'/%3E%3Cpath d='M7 11h18M7 21h10' stroke='%23f2a900' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="/static/style.css" />
   </head>
   <body>
-    <main class="container">
-      <header class="header">
-        <h1>AI Support-Ticket Analyzer</h1>
-        <p class="subtitle">Feature 1 · CSV Data Pipeline (max 5 MB, upsert by <code>ticket_id</code>)</p>
-      </header>
+    <div class="layout">
+      <aside class="panel">
+        <h1>Support Ticket Analyzer</h1>
 
-      <section class="card">
-        <h2>Upload Tickets CSV</h2>
-        <p class="hint">
-          Required columns: <code>ticket_id</code>, <code>created_at</code>, <code>subject</code>,
-          <code>description</code>. Optional: <code>resolved_at</code>, <code>category</code>,
-          <code>priority</code>.
-        </p>
-
-        <form id="upload-form" class="upload-form">
-          <input id="csv-file" type="file" accept=".csv,text/csv" required />
-          <button id="upload-btn" type="submit">Upload CSV</button>
+        <form id="upload-form">
+          <label id="drop-zone" class="drop" for="csv-file">
+            <input id="csv-file" type="file" accept=".csv,text/csv" />
+            <strong id="file-name">Choose a CSV file</strong>
+            <span id="file-hint">or drop it here, up to 5 MB</span>
+          </label>
+          <button id="upload-btn" class="primary" type="submit">Upload tickets</button>
         </form>
 
-        <div id="error-box" class="banner error hidden" role="alert"></div>
-
-        <div id="summary-box" class="hidden">
-          <h3>Upload summary</h3>
-          <div class="metrics">
-            <div class="metric"><span class="label">Total rows</span><span id="m-total" class="value">0</span></div>
-            <div class="metric good"><span class="label">Added</span><span id="m-inserted" class="value">0</span></div>
-            <div class="metric info"><span class="label">Updated</span><span id="m-updated" class="value">0</span></div>
-            <div class="metric"><span class="label">Unchanged</span><span id="m-unchanged" class="value">0</span></div>
-            <div class="metric warn"><span class="label">Invalid skipped</span><span id="m-invalid" class="value">0</span></div>
-            <div class="metric warn"><span class="label">In-file dupes</span><span id="m-dupes" class="value">0</span></div>
-          </div>
-
-          <div id="row-errors-wrap" class="hidden">
-            <h4>Skipped row details</h4>
-            <ul id="row-errors" class="error-list"></ul>
-          </div>
-        </div>
-      </section>
-
-      <section class="card">
-        <div class="table-header">
-          <h2>Stored Tickets (<span id="ticket-total">0</span>)</h2>
-          <button id="refresh-btn" type="button" class="secondary">Refresh</button>
+        <div id="error-box" class="notice error" role="alert" hidden></div>
+        <div id="summary-box" class="notice" role="status" hidden>
+          <strong id="summary-title"></strong>
+          <span id="summary-text"></span>
+          <ul id="row-errors" hidden></ul>
         </div>
 
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Ticket ID</th>
-                <th>Created</th>
-                <th>Resolved</th>
-                <th>Category</th>
-                <th>Priority</th>
-                <th>Subject</th>
-              </tr>
-            </thead>
-            <tbody id="tickets-body">
-              <tr><td colspan="6" class="empty">No tickets uploaded yet.</td></tr>
-            </tbody>
-          </table>
+        <details class="format">
+          <summary>Columns your file needs</summary>
+          <p>Required: <code>ticket_id</code> <code>created_at</code> <code>subject</code> <code>description</code></p>
+          <p>Optional: <code>resolved_at</code> <code>category</code> <code>priority</code></p>
+        </details>
+
+        <section id="category-section" hidden>
+          <h2>Tickets by category</h2>
+          <div id="categories"></div>
+        </section>
+      </aside>
+
+      <main>
+        <header class="overview">
+          <p id="headline" class="headline">Loading tickets</p>
+          <p id="subline" class="subline"></p>
+        </header>
+
+        <div id="tools" class="tools" hidden>
+          <input id="search" type="search" placeholder="Search tickets" aria-label="Search tickets" />
+          <select id="status" aria-label="Status">
+            <option value="all">Any status</option>
+            <option value="open">Open only</option>
+            <option value="resolved">Resolved only</option>
+          </select>
+          <select id="priority" aria-label="Priority"></select>
+          <select id="sort" aria-label="Sort by">
+            <option value="newest">Newest first</option>
+            <option value="priority">Highest priority first</option>
+            <option value="longest">Longest wait first</option>
+          </select>
         </div>
-      </section>
-    </main>
+
+        <div id="list-head" class="row list-head" aria-hidden="true" hidden>
+          <span>Ticket</span><span>Priority</span><span>Opened (UTC)</span><span>Time to resolve</span>
+        </div>
+        <div id="tickets"></div>
+        <button id="more-btn" class="more" type="button" hidden>Show more tickets</button>
+      </main>
+    </div>
 
     <script src="/static/app.js"></script>
   </body>
